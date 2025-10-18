@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦幻西游畅玩服完整攻略</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            color: #333;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .info {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* 二维码模块样式 */
+        .qr-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .qr-code {
+            width: 250px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        .qr-code:hover {
+            transform: scale(1.05);
+        }
+        .enlarge-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .enlarge-img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* 抢绿通攻略模块样式 */
+        .strategy {
+            margin-bottom: 30px;
+        }
+        .strategy h2 {
+            color: #c0392b;
+            margin-bottom: 10px;
+        }
+        .strategy img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        /* 折叠模块通用样式 */
+        .collapse-section {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .section-header {
+            background-color: #f5f5f5;
+            padding: 10px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #c0392b;
+        }
+        .toggle-btn {
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        .section-content {
+            padding: 15px;
+            display: none;
+        }
+        .section-content.show {
+            display: block;
+        }
+        .sub-section {
+            margin-bottom: 15px;
+        }
+        .sub-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066cc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .sub-toggle-icon {
+            margin-right: 8px;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+        .sub-content {
+            display: none;
+            margin-top: 8px;
+        }
+        .sub-content.show {
+            display: block;
+        }
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        ul li {
+            margin-bottom: 8px;
+        }
+        .加点-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .加点-table th, .加点-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .加点-table th {
+            background-color: #f5f5f5;
+        }
+
+        /* 全部收起按钮 */
+        .collapse-all-btn {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            background-color: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <button class="collapse-all-btn" id="collapseAll">收起全部</button>
+
+    <h1>梦幻西游畅玩服攻略</h1>
+    <div class="info"><strong>抖音梦幻鸿鸟科技，下面企鹅交流群，满了加主播绿泡泡拉你进群：</strong><span style="color: #c0392b;">wo402203881</span></div>
+
+    <!-- 二维码模块 -->
+    <div class="qr-section">
+        <img src="vx.jpg" alt="微信交流群二维码" class="qr-code" id="qrCode">
+    </div>
+    <div class="enlarge-modal" id="enlargeModal">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <img src="vx.jpg" alt="放大的微信二维码" class="enlarge-img" id="enlargeImg">
+    </div>
+
+    <!-- 抢绿通攻略模块 -->
+    <div class="strategy">
+        <h2>全自动24小时抢绿通攻略：</h2>
+        <p>电脑浏览器下载鼠大侠，下载地址：<a href="https://www.shudaxia.com/" target="_blank">https://www.shudaxia.com/</a>，找到主播相同的界面，把微信群公告里的文件导入进鼠大侠里，然后按键盘F8开启，开启后自己把窗口对上鼠标按键的位置就OK了。</p>
+        <img src="wy.JPG.png" alt="鼠大侠软件界面截图">
+    </div>
+
+    <!-- 门派推荐折叠模块 -->
+    <div class="collapse-section">
+        <div class="section-header" onclick="toggleSection('sect1')">
+            <h3>门派推荐</h3>
+            <span class="toggle-btn" id="toggleBtn1">▼</span>
+        </div>
+        <div class="section-content show" id="sect1">
+            <div class="sub-section">
+                <h4>（平民五开）：</h4>
+                <ul>
+                    <li>1五庄4普陀</li>
+                    <li>1五庄4盘丝（要开丹）</li>
+                    <li>1五庄1盘丝3普陀</li>
+                    <li>1盘丝4普陀</li>
+                    <li>5盘丝</li>
+                </ul>
+            </div>
+            <div class="sub-section">
+                <h4>（单开）：</h4>
+                <ul>
+                    <li>大唐、五庄、普陀、盘丝、狮驼岭（伤害爆炸，大佬专属）</li>
+                </ul>
+            </div>
+            <div class="sub-section">
+                <h4>加点推荐：</h4>
+                <table class="加点-table">
+                    <thead>
+                        <tr>
+                            <<th>门派</</th>
+                            <<th>加点方案</</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>五庄、大唐、狮驼岭</td>
+                            <td>5力</td>
+                        </tr>
+                        <tr>
+                            <td>魔王、龙宫</td>
+                            <td>5魔力</td>
+                        </tr>
+                        <tr>
+                            <td>盘丝</td>
+                            <td>4力1敏</td>
+                        </tr>
+                        <tr>
+                            <td>普陀</td>
+                            <td>20体其他全敏</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 每日攻略折叠模块 -->
+    <div class="collapse-section">
+        <div class="section-header" onclick="toggleSection('dailyGuide')">
+            <h3>每日攻略</h3>
+            <span class="toggle-btn" id="toggleBtnDailyGuide">▼</span>
+        </div>
+        <div class="section-content show" id="dailyGuide">
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('day1')">
+                    <span class="sub-toggle-icon" id="iconDay1">▼</span>
+                    第一天:
+                </div>
+                <div class="sub-content show" id="day1">
+                    <p>服务器等级上限30级，主线任务优先，之后单人雁塔师门，组队新服盛典活动全部做了（除暴，小副本，投放怪，神树），第一桶金，买点萧桃花在龙宫龟丞相出售，成本500，能卖到5000-10000/个，大雁塔抓大蝙蝠，前期20W/个左右，生活技能可以学</p>
+                    <p>烹饪，30级可以做臭豆腐，第二天能卖天价，50级梅花酒，后面醉生梦死，懂的都懂，人气不够，化生寺买500W梦幻币=50点，梦幻币哪来?开铲子、成长礼包，不想花钱?点10级炼药，凑合赚!</p>
+                    <p>押镖3次，天阵鸟阵值钱，要体力，海马能加速，还有瞬间350体活的宝贝，一天限一个，爬塔，给好宝宝，前期神宠!</p>
+                    <p>挖宝图，单号每天50次，前5次免费，后面交钱!</p>
+                    <p>日常做完可以场景挂机，花果山有二药（天龙水、熊胆、血珊瑚）</p>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('day2')">
+                    <span class="sub-toggle-icon" id="iconDay2">▼</span>
+                    第二天:
+                </div>
+                <div class="sub-content show" id="day2">
+                    <p>服务器等级上限39级，新手比武别错过。晚上7点半，新手比武，去混有经验，活动结束还有箱子开，抓野生师门宠，单号限20只，摆摊商会卖!</p>
+                    <p>39级，国子监存属性点，白嫖两套属性，这是本攻略最值钱的暴点!</p>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('day3')">
+                    <span class="sub-toggle-icon" id="iconDay3">▼</span>
+                    第三天:
+                </div>
+                <div class="sub-content show" id="day3">
+                    <p>服务器等级上限49级，帮派与修业环，中午12点，开帮速度加帮派，师门最后一天，明天成本暴涨，量力而行。重点来了，修业环，40级长寿村找陆小小!跑得环积分，积分可以换50-80书铁，绑定的只能自己用，60级前交3级翡翠石最划算，60级后交兽决积分最高，任务要环装、花乐、家具，准备好银子!</p>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('day4')">
+                    <span class="sub-toggle-icon" id="iconDay4">▼</span>
+                    第四天:
+                </div>
+                <div class="sub-content show" id="day4">
+                    <p>服务器等级上限59级，副本开荒，1化生4五庄，宝宝要60级秒三的，人物武器，积分换强化书铁，副本来了，四门、乌鸡、水路，想50级杀乌鸡1化生4五庄，打高伤宝石怼到6段，敲下来还是1-6级，不亏，舍不得?那就等升到65级用五庄或天宫，轻松虐它，第五天第六天重复以上内容!</p>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('day7')">
+                    <span class="sub-toggle-icon" id="iconDay7">▼</span>
+                    第七天:
+                </div>
+                <div class="sub-content show" id="day7">
+                    <p>服务器等级上限69级，69级开丹，第一丹80多万币子+400多万经验，第二丹400多万币子+2000万经验，看看你的钱包和经验条，前面省着点花!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日常必做与搬砖折叠模块 -->
+    <div class="collapse-section">
+        <div class="section-header" onclick="toggleSection('dailyTask')">
+            <h3>日常必做与核心搬砖</h3>
+            <span class="toggle-btn" id="toggleBtnDailyTask">▼</span>
+        </div>
+        <div class="section-content show" id="dailyTask">
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('dailyMust')">
+                    <span class="sub-toggle-icon" id="iconDailyMust">▼</span>
+                    日常必做:
+                </div>
+                <div class="sub-content show" id="dailyMust">
+                    <div class="sub-section">
+                        <div class="sub-title" onclick="toggleSubSection('soloTask')">
+                            <span class="sub-toggle-icon" id="iconSoloTask">▼</span>
+                            单人
+                        </div>
+                        <div class="sub-content show" id="soloTask">
+                            <ul>
+                                <li>师门20次(烹饪2药可替代 宝宝自己抓)</li>
+                                <li>仙石天机</li>
+                                <li>解暑甜瓜5次</li>
+                                <li>乐游三界(开眼找的快)</li>
+                                <li>打图(50次)</li>
+                                <li>押镖(押到没体力)</li>
+                                <li>乐舞秀 (西凉18-20点)</li>
+                                <li>小龟快跑(11点-12点40)</li>
+                                <li>祈祷神树(麻烦不推荐做)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="sub-section">
+                        <div class="sub-title" onclick="toggleSubSection('teamTask')">
+                            <span class="sub-toggle-icon" id="iconTeamTask">▼</span>
+                            组队
+                        </div>
+                        <div class="sub-content show" id="teamTask">
+                            <ul>
+                                <li>除暴20次有时间就40次</li>
+                                <li>初出茅庐(新手副本)</li>
+                                <li>游泳(周一到周六)</li>
+                                <li>抓鬼2小时场景</li>
+                                <li>(30花果 39海底3)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('moneyTask')">
+                    <span class="sub-toggle-icon" id="iconMoneyTask">▼</span>
+                    核心搬砖点:
+                </div>
+                <div class="sub-content show" id="moneyTask">
+                    <ul>
+                        <li>除暴40次，抓鬼40次(每日保底200万)，新手副本，整点活动任务怪每天2只，完成有活跃奖励</li>
+                        <li>下午6点乐舞必刷，产出2级药(绿毛15W以上)，彩果</li>
+                        <li>每天10个厢房任务。</li>
+                        <li>中午12-14皇宫飞贼。</li>
+                        <li>50级以后每周副本</li>
+                        <li>60级以后封妖，60级做来国（60环装），长寿郊外朱紫国（70环装），80级北俱芦洲（80环装）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 生活技能选择折叠模块 -->
+    <div class="collapse-section">
+        <div class="section-header" onclick="toggleSection('lifeSkill')">
+            <h3>生活技能选择</h3>
+            <span class="toggle-btn" id="toggleBtnLifeSkill">▼</span>
+        </div>
+        <div class="section-content show" id="lifeSkill">
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('vitality')">
+                    <span class="sub-toggle-icon" id="iconVitality">▼</span>
+                    活力篇:
+                </div>
+                <div class="sub-content show" id="vitality">
+                    <p>炼药，烹饪2选1(前期臭豆腐，梅花酒都是天价，)烹饪可以赚新区前期的一波，炼药是一直都可以赚，怎么选择自己把握。长安城金库旁边紫衣盗可以学习烹饪，学到30级，有概率出臭豆腐，人气不够可以到化生寺后院买人气鉴定符，大唐和地府专属福利卖到八万左右一张</p>
+                </div>
+            </div>
+            <div class="sub-section">
+                <div class="sub-title" onclick="toggleSubSection('stamina')">
+                    <span class="sub-toggle-icon" id="iconStamina">▼</span>
+                    体力篇:
+                </div>
+                <div class="sub-content show" id="stamina">
+                    <p>优先三打（打造、炼金、裁缝），60级打造100-300万</p>
+                    <p>次级，合宝石，造房子，房子里补充宝宝寿命</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 二维码放大逻辑
+        const qrCode = document.getElementById('qrCode');
+        const enlargeModal = document.getElementById('enlargeModal');
+        const enlargeImg = document.getElementById('enlargeImg');
+        const closeBtn = document.getElementById('closeBtn');
+        qrCode.addEventListener('click', () => {
+            enlargeImg.src = qrCode.src;
+            enlargeModal.style.display = 'flex';
+        });
+        closeBtn.addEventListener('click', () => {
+            enlargeModal.style.display = 'none';
+        });
+        enlargeModal.addEventListener('click', (e) => {
+            if (e.target === enlargeModal) {
+                enlargeModal.style.display = 'none';
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && enlargeModal.style.display === 'flex') {
+                enlargeModal.style.display = 'none';
+            }
+        });
+
+        // 折叠模块通用逻辑
+        function toggleSection(sectId) {
+            const content = document.getElementById(sectId);
+            const btn = document.getElementById(`toggleBtn${sectId.charAt(0).toUpperCase() + sectId.slice(1)}`);
+            content.classList.toggle('show');
+            if (content.classList.contains('show')) {
+                btn.textContent = '▲';
+            } else {
+                btn.textContent = '▼';
+            }
+        }
+
+        function toggleSubSection(subId) {
+            const content = document.getElementById(subId);
+            const icon = document.getElementById(`icon${subId.charAt(0).toUpperCase() + subId.slice(1)}`);
+            content.classList.toggle('show');
+            if (content.classList.contains('show')) {
+                icon.textContent = '▼';
+            } else {
+                icon.textContent = '►';
+            }
+        }
+
+        // 全部收起逻辑
+        document.getElementById('collapseAll').addEventListener('click', function() {
+            // 收起所有一级折叠模块
+            const allSectionContents = document.querySelectorAll('.section-content');
+            const allSectionBtns = document.querySelectorAll('.toggle-btn');
+            allSectionContents.forEach(content => {
+                content.classList.remove('show');
+            });
+            allSectionBtns.forEach(btn => {
+                btn.textContent = '▼';
+            });
+
+            // 收起所有二级折叠模块
+            const allSubContents = document.querySelectorAll('.sub-content');
+            const allSubIcons = document.querySelectorAll('.sub-toggle-icon');
+            allSubContents.forEach(content => {
+                content.classList.remove('show');
+            });
+            allSubIcons.forEach(icon => {
+                icon.textContent = '►';
+            });
+        });
+    </script>
+</body>
+</html>
